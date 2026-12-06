@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#08070D" id="metaThemeColor">
+  <meta name="theme-color" content="#130C21" id="metaThemeColor">
   <script>
     (function () {
       var mode = 'system';
@@ -16,13 +16,14 @@
       var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
       var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
       var bgHex = resolved === 'light' ? '#F6F4FA' : '#08070D';
+      var statusHex = resolved === 'light' ? '#EFE7F8' : '#130C21';
       var html = document.documentElement;
       html.setAttribute('data-theme', resolved);
       html.classList.toggle('dark', resolved === 'dark');
       html.classList.toggle('light', resolved === 'light');
       html.style.backgroundColor = bgHex;
       var meta = document.getElementById('metaThemeColor');
-      if (meta) meta.setAttribute('content', bgHex);
+      if (meta) meta.setAttribute('content', statusHex);
     })();
   </script>
   <title>ToneForge LUT - Lightroom to .CUBE Color Engine</title>
@@ -72,7 +73,8 @@
       --bg-surface-hover: rgba(26, 22, 42, 0.90);
       --bg-subcard: rgba(22, 18, 36, 0.72);
       --bg-input: rgba(11, 9, 18, 0.88);
-      --bg-topbar: rgba(8, 7, 13, 0.72);
+      --bg-topbar: rgba(19, 12, 33, 0.74);
+      --bg-status-tint: #130C21;
 
       --glass-border: rgba(221, 214, 254, 0.11);
       --glass-border-light: rgba(196, 181, 253, 0.25);
@@ -126,7 +128,8 @@
       --bg-surface-hover: rgba(245, 243, 255, 0.80);
       --bg-subcard: #EFEBF7;
       --bg-input: #FFFFFF;
-      --bg-topbar: rgba(246, 244, 250, 0.74);
+      --bg-topbar: rgba(239, 231, 248, 0.78);
+      --bg-status-tint: #EFE7F8;
 
       --glass-border: rgba(88, 28, 135, 0.10);
       --glass-border-light: rgba(126, 34, 206, 0.28);
@@ -219,7 +222,7 @@
       letter-spacing: -0.015em;
     }
 
-    /* Safari 26+ Liquid Glass Top-Edge Tint Shim (no backdrop-filter so WebKit samples --bg-base) */
+    /* Safari 26+ Liquid Glass Top-Edge Tint Shim (no backdrop-filter; matches top-edge glow canvas) */
     .safari-top-tint {
       position: fixed;
       top: 0;
@@ -227,7 +230,7 @@
       height: 3px;
       z-index: 51;
       pointer-events: none;
-      background-color: var(--bg-base);
+      background-color: var(--bg-status-tint);
     }
 
     /* Scroll-Activated Frosted Topbar (Manychat-Style) */
@@ -1340,9 +1343,10 @@
       html.classList.toggle('light', resolved === 'light');
 
       const bgHex = resolved === 'light' ? '#F6F4FA' : '#08070D';
+      const statusHex = resolved === 'light' ? '#EFE7F8' : '#130C21';
       html.style.backgroundColor = bgHex;
       const metaTheme = document.getElementById('metaThemeColor');
-      if (metaTheme) metaTheme.setAttribute('content', bgHex);
+      if (metaTheme) metaTheme.setAttribute('content', statusHex);
 
       const btn = document.getElementById('btnTheme');
       const iconEl = document.getElementById('themeIcon');
