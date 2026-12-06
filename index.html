@@ -93,7 +93,11 @@
       --text-muted: #A199B8;
       --text-dim: #6E6685;
 
-      --title-gradient: linear-gradient(135deg, #FFFFFF 0%, #EDE9FE 55%, #C084FC 100%);
+      --title-gradient: linear-gradient(135deg, #FFFFFF 0%, #F3E8FF 52%, #D8B4FE 100%);
+      --title-neon-filter:
+        drop-shadow(0 0 2px rgba(250, 245, 255, 0.42))
+        drop-shadow(0 0 8px rgba(192, 132, 252, 0.50))
+        drop-shadow(0 0 20px rgba(232, 121, 249, 0.28));
       --title-muted-ink: #958AB0;
       --btn-primary-bg: linear-gradient(135deg, #A855F7 0%, #7E22CE 50%, #581C87 100%);
       --btn-primary-hover: linear-gradient(135deg, #C084FC 0%, #9333EA 50%, #7E22CE 100%);
@@ -139,6 +143,10 @@
       --text-dim: #746A8A;
 
       --title-gradient: linear-gradient(135deg, #1E0B36 0%, #581C87 60%, #7E22CE 100%);
+      --title-neon-filter:
+        drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.75))
+        drop-shadow(0 0 7px rgba(147, 51, 234, 0.30))
+        drop-shadow(0 0 16px rgba(232, 121, 249, 0.18));
       --title-muted-ink: #6A5F80;
       --btn-primary-bg: linear-gradient(135deg, #9333EA 0%, #7E22CE 55%, #581C87 100%);
       --btn-primary-hover: linear-gradient(135deg, #A855F7 0%, #9333EA 55%, #7E22CE 100%);
@@ -404,10 +412,16 @@
 
     /* Brand Title Gradient */
     .brand-title-gradient {
+      display: inline-block;
       background: var(--title-gradient);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      padding-block: 2px;
+      margin-block: -2px;
+      -webkit-filter: var(--title-neon-filter);
+      filter: var(--title-neon-filter);
+      transition: filter 0.3s ease, -webkit-filter 0.3s ease;
     }
 
     /* Laser Scan Line during TIFF Decoding */
@@ -515,7 +529,7 @@
         </div>
         <div class="leading-tight">
           <div class="flex items-center space-x-1.5">
-            <h1 class="text-sm sm:text-base lg:text-lg font-extrabold tracking-tight whitespace-nowrap brand-title-gradient">ToneForge LUT</h1>
+            <h1 class="text-[1.125rem] sm:text-[1.3rem] lg:text-[1.5rem] font-extrabold tracking-tight leading-[1.1] whitespace-nowrap brand-title-gradient">ToneForge LUT</h1>
             <span class="hidden sm:inline-block text-[9px] lg:text-[10px] uppercase font-mono font-bold px-1.5 py-0.5 rounded tracking-wider" style="background: var(--violet-soft); color: var(--violet-glow); border: 1px solid var(--glass-border-light);">16-BIT .CUBE</span>
           </div>
           <p class="hidden sm:block text-[10px] lg:text-xs whitespace-nowrap" style="color: var(--text-muted)">Lightroom to Rec.709 Video Color Engine</p>
@@ -718,7 +732,7 @@
           <div class="space-y-1">
             <label for="lutNameInput" class="text-[10px] lg:text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted)">Preset / Camera LUT Filename</label>
             <div class="flex items-center rounded-xl lg:rounded-2xl px-3 py-2 lg:px-4 lg:py-2.5" style="background: var(--bg-input); border: 1px solid var(--glass-border);">
-              <input type="text" id="lutNameInput" value="Lightroom_Signature_Rec709" placeholder="Enter LUT name..." class="w-full bg-transparent text-xs lg:text-sm font-bold focus:outline-none" style="color: var(--text-main)">
+              <input type="text" id="lutNameInput" value="Lightroom_Signature_Rec709" placeholder="Enter LUT name..." class="w-full bg-transparent text-base lg:text-sm font-bold focus:outline-none" style="color: var(--text-main)">
               <span class="text-xs lg:text-sm font-mono font-bold pl-2" style="color: var(--violet-glow);">.cube</span>
             </div>
           </div>
@@ -737,7 +751,8 @@
   </main>
 
   <!-- iOS PWA SAVE MODAL -->
-  <div id="pwaModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-4">
+  <div id="pwaModal" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center p-4">
+    <div class="absolute inset-0 -z-10 bg-black/80 backdrop-blur-sm" onclick="togglePwaModal()"></div>
     <div class="glass-card w-full max-w-sm rounded-2xl p-5 space-y-4 text-center">
       <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center" style="background: var(--violet-soft); color: var(--violet-glow); border: 1px solid var(--glass-border-light);">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
@@ -763,7 +778,7 @@
   </div>
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toastNotification" class="toast-safe fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-black/90 text-white text-xs font-medium shadow-2xl transition-all duration-300 opacity-0 pointer-events-none transform translate-y-4 flex items-center space-x-2" style="border: 1px solid var(--glass-border-light);">
+  <div id="toastNotification" class="toast-safe fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-black/90 text-white text-xs font-medium shadow-2xl transition-all duration-300 hidden opacity-0 pointer-events-none transform translate-y-4 flex items-center space-x-2" style="border: 1px solid var(--glass-border-light);">
     <span class="w-2 h-2 rounded-full" style="background: var(--violet-glow);"></span>
     <span id="toastMessage">Ready!</span>
   </div>
@@ -1347,14 +1362,27 @@
       document.getElementById('pwaModal').classList.toggle('hidden');
     }
 
+    let toastHideTimer = null;
+    let toastCleanupTimer = null;
+
     function showToast(msg) {
       const toast = document.getElementById('toastNotification');
       document.getElementById('toastMessage').innerText = msg;
-      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      setTimeout(() => {
+      clearTimeout(toastHideTimer);
+      clearTimeout(toastCleanupTimer);
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+          toast.classList.add('opacity-100', 'translate-y-0');
+        });
+      });
+      toastHideTimer = setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        toastCleanupTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 320);
       }, 2400);
     }
 
